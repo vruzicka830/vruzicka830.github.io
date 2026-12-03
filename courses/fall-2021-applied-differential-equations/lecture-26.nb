@@ -1,0 +1,833 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.3' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Clear", "[", 
+   RowBox[{
+   "y", ",", "c1", ",", "c2", ",", "c3", ",", "c4", ",", "c5", ",", "c6", ",",
+     "c7", ",", "c8"}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{3.8461672507238665`*^9},
+ CellLabel->
+  "In[209]:=",ExpressionUUID->"44c8186f-a299-41e1-8019-811f6ee0cd7b"],
+
+Cell[CellGroupData[{
+
+Cell["Example 1", "Subsubsection",
+ CellChangeTimes->{{3.845564438978919*^9, 
+  3.8455644410208836`*^9}},ExpressionUUID->"52ed8d74-18f9-4f3f-8032-\
+a76386d51d61"],
+
+Cell["Solve the following ODE: 18y\[CloseCurlyQuote]\[CloseCurlyQuote]\
+\[CloseCurlyQuote] + 21y\[CloseCurlyQuote]\[CloseCurlyQuote] + 14y\
+\[CloseCurlyQuote] + 4y = 0.", "Text",
+ CellChangeTimes->{{3.8455628451592274`*^9, 
+  3.8455629090794315`*^9}},ExpressionUUID->"24e8bf15-c6de-447c-8cef-\
+a5efe99976af"],
+
+Cell["\<\
+We have a 3rd order, constant coefficient, linear, homogeneous equation. So, \
+let\[CloseCurlyQuote]s use the ansatz  y = Exp[rt]  and see what happens.\
+\>", "Text",
+ CellChangeTimes->{{3.8455629228712826`*^9, 
+  3.8455630260379066`*^9}},ExpressionUUID->"d9b71079-dba3-41c7-8bd3-\
+cf97d9fdc138"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"y", "[", "t_", "]"}], ":=", 
+   RowBox[{"Exp", "[", 
+    RowBox[{"r", " ", "t"}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.8455630335097375`*^9, 3.8455630507544785`*^9}, 
+   3.846166909652667*^9},
+ CellLabel->
+  "In[210]:=",ExpressionUUID->"0ab4115d-7710-4d0c-b45b-5841a2a25def"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{"18", " ", 
+    RowBox[{
+     RowBox[{"y", "'''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"21", 
+    RowBox[{
+     RowBox[{"y", "''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"14", 
+    RowBox[{
+     RowBox[{"y", "'"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"4", 
+    RowBox[{"y", "[", "t", "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.845563066561037*^9, 3.84556309760961*^9}, {
+   3.8461669125161633`*^9, 3.8461669306925764`*^9}, 3.8461672540999017`*^9, 
+   3.846549353430808*^9, 3.846550187805537*^9},
+ CellLabel->
+  "In[211]:=",ExpressionUUID->"6bc2b396-9175-4ff8-9815-3eb3c0e1dd8d"],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", RowBox[{"18", " ", RowBox[{RowBox[{"y", "'''"}], "[", "t", "]"}], " ", "+", " ", "21", " ", RowBox[{RowBox[{"y", "''"}], "[", "t", "]"}], " ", "+", " ", "14", " ", RowBox[{RowBox[{"y", "'"}], "[", "t", "]"}], " ", "+", " ", "4", " ", RowBox[{"y", "[", "t", "]"}]}], "]"}]], "Input"],
+
+Cell[TextData[{
+ "Hence, our guess  y = Exp[rt]  has yielded the equation  ",
+ Cell[BoxData[
+  StyleBox[
+   RowBox[{
+    SuperscriptBox["\[ExponentialE]", 
+     RowBox[{"r", " ", "t"}]], " ", 
+    RowBox[{"(", 
+     RowBox[{"4", "+", 
+      RowBox[{"14", " ", "r"}], "+", 
+      RowBox[{"21", " ", 
+       SuperscriptBox["r", "2"]}], "+", 
+      RowBox[{"18", " ", 
+       SuperscriptBox["r", "3"]}]}], ")"}]}], "Text"]],
+  CellChangeTimes->{3.8455631077804146`*^9},ExpressionUUID->
+  "e23b2d6c-5dec-4c81-86ff-152824ca5166"],
+ " = 0. Dividing through by the exponential term, we arrive at the \
+characteristic equation  ",
+ Cell[BoxData[
+  RowBox[{"4", "+", 
+   RowBox[{"14", " ", "r"}], "+", 
+   RowBox[{"21", " ", 
+    SuperscriptBox["r", "2"]}], "+", 
+   RowBox[{"18", " ", 
+    SuperscriptBox["r", "3"]}]}]],
+  CellChangeTimes->{3.8455631077804146`*^9},ExpressionUUID->
+  "2e97ffb3-f6fc-4e6b-b59a-c51999707f90"],
+ " = 0. Now, let\[CloseCurlyQuote]s solve the characteristic equation.  That \
+is, let\[CloseCurlyQuote]s find the roots of the equation. "
+}], "Text",
+ CellChangeTimes->{{3.8455631305339923`*^9, 3.845563263100898*^9}, {
+  3.8455634324033756`*^9, 3.8455634792350764`*^9}, {3.846549381020056*^9, 
+  3.8465493813463764`*^9}},ExpressionUUID->"a51b041c-78f6-493f-970a-\
+88409c91a954"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"4", "+", 
+       RowBox[{"14", " ", "r"}], "+", 
+       RowBox[{"21", " ", 
+        SuperscriptBox["r", "2"]}], "+", 
+       RowBox[{"18", " ", 
+        SuperscriptBox["r", "3"]}]}], ")"}], "==", "0"}], ",", "r"}], "]"}]], "Input",
+ CellChangeTimes->{{3.8455632752759256`*^9, 3.8455632925202045`*^9}, 
+   3.8461672567078395`*^9, 3.846549398317216*^9, 3.846550190760964*^9},
+ CellLabel->
+  "In[213]:=",ExpressionUUID->"58adf5f1-a81b-483c-a505-79ef7fc0ac16"],
+
+Cell["\<\
+Notice we have 3 roots, which is what we would expect by the fundamental \
+theorem of algebra. Moreover, one root is real, and the other two are complex \
+conjugates. If any of our roots were to be complex, we would indeed expect \
+them to be complex conjugates since the coefficients of our characteristic \
+polynomial are real. \
+\>", "Text",
+ CellChangeTimes->{{3.845563315332548*^9, 3.8455634242913694`*^9}, {
+  3.845563499891306*^9, 3.845563534979373*^9}, {3.845563599907689*^9, 
+  3.8455636058916373`*^9}},ExpressionUUID->"4c566ab4-0953-4fc6-a7a2-\
+2f6741e38fbc"],
+
+Cell["\<\
+How can we rewrite the characteristic equation? How about 
+[r + 1/2] * [r - (-1/3 - \[ImaginaryI] Sqrt(3)/3)] * [r - (-1/3 + \
+\[ImaginaryI] Sqrt(3)/3)] = 0.\
+\>", "Text",
+ CellChangeTimes->{{3.845563610467331*^9, 3.845563782691325*^9}, {
+  3.845563941538989*^9, 
+  3.845563970274971*^9}},ExpressionUUID->"0c5d3014-4c6c-4e79-aa61-\
+cbdbd812fa6b"],
+
+Cell["\<\
+At this point, it is clear how to write a solution to our ODE. We have one \
+real root, corresponding to the term  y_1 = Exp[-t/2], and we have two \
+complex conjugate roots, corresponding to the terms  
+y_2 = Exp[ (-1/3 - \[ImaginaryI] Sqrt(3)/3) t]  and  y_3 = Exp [ (-1/3 + \
+\[ImaginaryI] Sqrt(3)/3) t].\
+\>", "Text",
+ CellChangeTimes->{{3.84556379611555*^9, 3.84556392469108*^9}, {
+  3.8455639830749474`*^9, 
+  3.8455640382428184`*^9}},ExpressionUUID->"21919d25-e995-461e-91d4-\
+1bff2803afed"],
+
+Cell["\<\
+Recall that for complex conjugate roots of a characteristic equation, we can \
+write the corresponding solution terms in terms of trigonometric functions, \
+via Euler\[CloseCurlyQuote]s formula. Hence we rewrite  y_2  and  y_3  as 
+y_2 = Exp[-1/3 t] Cos[Sqrt(3)/3 t]  and  y_3 = Exp[-1/3 t] Sin[Sqrt(3)/3 t]. \
+\>", "Text",
+ CellChangeTimes->{{3.8455640436508656`*^9, 3.845564217523506*^9}, 
+   3.845565369062937*^9},ExpressionUUID->"85c417c1-c86b-492b-95d0-\
+fa6e3b08b3a8"],
+
+Cell["Finally, let's check to see if our general solution is correct. That is, does it satisfy the ODE?", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Clear", "[", 
+   RowBox[{
+   "y", ",", "c1", ",", "c2", ",", "c3", ",", "c4", ",", "c5", ",", "c6", ",",
+     "c7", ",", "c8"}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{3.845564277556929*^9, 3.8455642803868904`*^9}, 
+   3.846166998852379*^9, 3.8461672593478403`*^9},
+ CellLabel->
+  "In[214]:=",ExpressionUUID->"3ea417e0-7f79-4a3d-a0cd-ea3efad5ee18"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"y", "[", "t_", "]"}], ":=", " ", 
+   RowBox[{
+    RowBox[{"c1", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "t"}], "/", "2"}], "]"}]}], " ", "+", " ", 
+    RowBox[{"c2", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "/", "3"}], " ", ")"}], "t"}], "]"}], " ", 
+     RowBox[{"Cos", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", "3", "]"}], "/", "3"}], " ", ")"}], "t"}], 
+      "]"}]}], " ", "+", " ", 
+    RowBox[{"c3", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "/", "3"}], " ", ")"}], "t"}], "]"}], " ", 
+     RowBox[{"Sin", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", "3", "]"}], "/", "3"}], " ", ")"}], "t"}], 
+      "]"}]}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.8455642836041994`*^9, 3.845564374691267*^9}, 
+   3.846167262132805*^9},
+ CellLabel->
+  "In[215]:=",ExpressionUUID->"6d7bc04d-90bc-43c2-9dd0-3fda9212d5de"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{"18", " ", 
+    RowBox[{
+     RowBox[{"y", "'''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"21", 
+    RowBox[{
+     RowBox[{"y", "''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"14", 
+    RowBox[{
+     RowBox[{"y", "'"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"4", 
+    RowBox[{"y", "[", "t", "]"}]}]}]], "Input",
+ CellChangeTimes->{3.8461672635239325`*^9, 3.84654947345369*^9, 
+  3.8465501942685776`*^9},
+ CellLabel->
+  "In[216]:=",ExpressionUUID->"d7191777-bdb1-4879-8b86-2bf0797ec72a"],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", 
+   RowBox[{
+    RowBox[{"18", " ", 
+     RowBox[{
+      RowBox[{"y", "'''"}], "[", "t", "]"}]}], " ", "+", " ", 
+    RowBox[{"21", 
+     RowBox[{
+      RowBox[{"y", "''"}], "[", "t", "]"}]}], " ", "+", " ", 
+    RowBox[{"14", 
+     RowBox[{
+      RowBox[{"y", "'"}], "[", "t", "]"}]}], " ", "+", " ", 
+    RowBox[{"4", 
+     RowBox[{"y", "[", "t", "]"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.846167015044423*^9, 3.8461670265963593`*^9}, 
+   3.846167265155883*^9, 3.846549487881702*^9, 3.846550201937151*^9},
+ NumberMarks->False,
+ CellLabel->
+  "In[217]:=",ExpressionUUID->"944a1f79-e935-4441-8aaa-26508240e2bd"],
+
+Cell["In fact, it does. ", "Text",
+ CellChangeTimes->{{3.8455644121308775`*^9, 
+  3.845564417762858*^9}},ExpressionUUID->"0b0887c5-c49c-4396-9a8c-\
+1a62f0917773"],
+
+Cell["We can check this answer by asking Mathematica to solve the ODE directly with DSolve. We use a new name, w, for the unknown function, because y already has a definition, and DSolve would substitute that definition into the equation. Mathematica names the arbitrary constants C[1], C[2], ..., and it may order or group the terms differently than we did, but its answer describes the same family of solutions.", "Text"],
+
+Cell[BoxData[
+ RowBox[{"DSolve", "[", RowBox[{RowBox[{"18", " ", RowBox[{RowBox[{"w", "'''"}], "[", "t", "]"}], " ", "+", " ", "21", " ", RowBox[{RowBox[{"w", "''"}], "[", "t", "]"}], " ", "+", " ", "14", " ", RowBox[{RowBox[{"w", "'"}], "[", "t", "]"}], " ", "+", " ", "4", " ", RowBox[{"w", "[", "t", "]"}], " ", "==", " ", "0"}], ",", RowBox[{"w", "[", "t", "]"}], ",", "t"}], "]"}]], "Input"],
+
+Cell["\<\
+What do we expect this solution to look like? Well, y_1 is a decaying \
+exponential, so it will become negligible as t goes towards infinity. \
+Meanwhile, y_2 and y_3 are composed of an oscillating term and a decaying \
+exponential; hence we should see a decaying oscillation from those two terms. \
+Overall, the solution will go to zero after a long time. On the other hand, \
+for negative t, the solution will grow exponentially.\
+\>", "Text",
+ CellChangeTimes->{{3.845565237516156*^9, 3.845565335184052*^9}, {
+  3.845565374698307*^9, 3.845565406376825*^9}, {3.8455654489021015`*^9, 
+  3.845565477715107*^9}, {3.8455655362294607`*^9, 
+  3.845565560984022*^9}},ExpressionUUID->"dbfae8bf-2bef-4427-ab61-\
+88a8c741881e"],
+
+Cell["Let\[CloseCurlyQuote]s make a plot . Choosing the constants:", "Text",
+ CellChangeTimes->{{3.845565101534733*^9, 3.845565130864489*^9}, {
+  3.845565484817815*^9, 
+  3.8455654888010855`*^9}},ExpressionUUID->"3d635b10-08ff-4167-8f7f-\
+4dd41da21a7b"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"c1", "=", "1"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"c2", "=", "1"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"c3", "=", "1"}], ";"}]}], "Input",
+ CellChangeTimes->{{3.8455654265541916`*^9, 3.8455654383324337`*^9}, {
+  3.845565512137841*^9, 3.84556551520883*^9}, {3.8461672676198897`*^9, 
+  3.846167269266808*^9}},
+ CellLabel->
+  "In[218]:=",ExpressionUUID->"1b965207-3817-447e-ab73-d8662d87f461"],
+
+Cell[BoxData[
+ RowBox[{"Plot", "[", RowBox[{RowBox[{"y", "[", "t", "]"}], ",", RowBox[{"{", RowBox[{"t", ",", RowBox[{"-", "3"}], ",", "10"}], "}"}]}], "]"}]], "Input"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Example 2", "Subsubsection",
+ CellChangeTimes->{{3.8455644501788836`*^9, 
+  3.8455644632508926`*^9}},ExpressionUUID->"8b0a1549-cff2-48b4-8495-\
+7f15a3330e1c"],
+
+Cell["\<\
+Solve the following ODE: 12y^(4) + 31y\[CloseCurlyQuote]\[CloseCurlyQuote]\
+\[CloseCurlyQuote] + 75y\[CloseCurlyQuote]\[CloseCurlyQuote] + 37y\
+\[CloseCurlyQuote] + 5y = 0.\
+\>", "Text",
+ CellChangeTimes->{{3.845564477811242*^9, 
+  3.84556452800298*^9}},ExpressionUUID->"b4dccac9-3c49-4100-872e-\
+ee772168fd6f"],
+
+Cell["\<\
+Here we have a 4th order, constant coefficient, linear, homogeneous equation. \
+Plugging in y = Exp[rt], we see: \
+\>", "Text",
+ CellChangeTimes->{{3.8455645441789107`*^9, 3.845564562578889*^9}, {
+  3.8455646322912436`*^9, 
+  3.845564651779016*^9}},ExpressionUUID->"7ea58f3b-c814-4e51-a2f1-\
+f1c3577b8011"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Clear", "[", 
+   RowBox[{
+   "y", ",", "c1", ",", "c2", ",", "c3", ",", "c4", ",", "c5", ",", "c6", ",",
+     "c7", ",", "c8"}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{3.8455645703729935`*^9, 3.8455645733836613`*^9}, 
+   3.846167071668579*^9, 3.846167272275886*^9},
+ CellLabel->
+  "In[222]:=",ExpressionUUID->"fa490b92-5774-4683-a99d-085ee7fa0302"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"y", "[", "t_", "]"}], ":=", 
+   RowBox[{"Exp", "[", 
+    RowBox[{"r", " ", "t"}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{3.846167273124092*^9},
+ CellLabel->
+  "In[223]:=",ExpressionUUID->"32c5ef03-0a64-4e81-aba1-d3b7b67957ea"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{"12", " ", 
+    RowBox[{
+     RowBox[{"y", "''''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"31", 
+    RowBox[{
+     RowBox[{"y", "'''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"75", 
+    RowBox[{
+     RowBox[{"y", "''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"37", 
+    RowBox[{
+     RowBox[{"y", "'"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"5", " ", 
+    RowBox[{"y", "[", "t", "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.845564589618972*^9, 3.8455646216029725`*^9}, 
+   3.846167274035855*^9, 3.846549591554864*^9, 3.8465502252335377`*^9},
+ CellLabel->
+  "In[224]:=",ExpressionUUID->"e335be4f-a4a5-4e16-be17-61524b3ea7ab"],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", RowBox[{"12", " ", RowBox[{RowBox[{"y", "''''"}], "[", "t", "]"}], " ", "+", " ", "31", " ", RowBox[{RowBox[{"y", "'''"}], "[", "t", "]"}], " ", "+", " ", "75", " ", RowBox[{RowBox[{"y", "''"}], "[", "t", "]"}], " ", "+", " ", "37", " ", RowBox[{RowBox[{"y", "'"}], "[", "t", "]"}], " ", "+", " ", "5", " ", RowBox[{"y", "[", "t", "]"}]}], "]"}]], "Input"],
+
+Cell[TextData[{
+ "Hence we need to find the roots of the polynomial \n",
+ Cell[BoxData[
+  RowBox[{"5", "+", 
+   RowBox[{"37", " ", "r"}], "+", 
+   RowBox[{"75", " ", 
+    SuperscriptBox["r", "2"]}], "+", 
+   RowBox[{"31", " ", 
+    SuperscriptBox["r", "3"]}], "+", 
+   RowBox[{"12", " ", 
+    SuperscriptBox["r", "4"]}]}]],
+  CellChangeTimes->{3.845564626621058*^9},ExpressionUUID->
+  "d5d7b6c9-92fd-46fb-9f13-64e56d031516"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.8455646683722935`*^9, 
+  3.84556468931495*^9}},ExpressionUUID->"211503c0-6338-4f36-86cf-\
+5792bb1f27b7"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"5", "+", 
+      RowBox[{"37", " ", "r"}], "+", 
+      RowBox[{"75", " ", 
+       SuperscriptBox["r", "2"]}], "+", 
+      RowBox[{"31", " ", 
+       SuperscriptBox["r", "3"]}], "+", 
+      RowBox[{"12", " ", 
+       SuperscriptBox["r", "4"]}]}], "==", "0"}], ",", "r"}], "]"}]], "Input",
+ CellChangeTimes->{{3.845564703909566*^9, 3.845564710387988*^9}, 
+   3.8461672764841866`*^9, 3.8465495996535325`*^9, 3.846550228712661*^9},
+ CellLabel->
+  "In[226]:=",ExpressionUUID->"e40912fa-6613-4615-9590-5edd541ff1e9"],
+
+Cell["\<\
+We have 4 roots, which is what we expect. The coefficients of the \
+characteristic polynomial are real, so if a complex root shows up (which it \
+does) we expect the conjugate of it to show up as well (which it does). \
+Moreover, we  can write the terms corresponding to these complex roots in \
+terms of sin/cos. \
+\>", "Text",
+ CellChangeTimes->{{3.8455647293629875`*^9, 3.8455648376352787`*^9}, {
+  3.8465496114962454`*^9, 
+  3.8465496283113327`*^9}},ExpressionUUID->"734b8a5c-58af-43c5-aa91-\
+ede3dce00f36"],
+
+Cell["\<\
+Our general solution looks like 
+y = c1 Exp[-t/3] + c2 Exp[-t/4] + c3 Exp[-t] Cos[2 t] + c4 Exp[-t] Sin[2 t]\
+\>", "Text",
+ CellChangeTimes->{{3.845564846115322*^9, 
+  3.8455649512030163`*^9}},ExpressionUUID->"afb3e76e-f144-4de0-84d0-\
+c554bd2158d9"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Clear", "[", 
+   RowBox[{
+   "y", ",", "c1", ",", "c2", ",", "c3", ",", "c4", ",", "c5", ",", "c6", ",",
+     "c7", ",", "c8"}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{3.845564963205058*^9, 3.8455649658600883`*^9}, {
+   3.8455656256054807`*^9, 3.8455656349142017`*^9}, 3.846167097492188*^9, 
+   3.846167279619507*^9},
+ CellLabel->
+  "In[227]:=",ExpressionUUID->"7135927e-7804-43a9-8e71-e11e2e66ae8e"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"y", "[", "t_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"c1", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "t"}], "/", "3"}], "]"}]}], "+", 
+    RowBox[{"c2", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "t"}], "/", "4"}], "]"}]}], "+", 
+    RowBox[{"c3", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "t"}], "]"}], " ", 
+     RowBox[{"Cos", "[", 
+      RowBox[{"2", " ", "t"}], "]"}]}], "+", 
+    RowBox[{"c4", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "t"}], "]"}], " ", 
+     RowBox[{"Sin", "[", 
+      RowBox[{"2", " ", "t"}], "]"}]}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.845564969413107*^9, 3.845564977557344*^9}, 
+   3.8461672811078186`*^9, {3.84654964072254*^9, 3.846549644691044*^9}},
+ CellLabel->
+  "In[228]:=",ExpressionUUID->"9e826cf2-ca71-411b-9519-fa021dc3f816"],
+
+Cell["Does it work?", "Text",
+ CellChangeTimes->{{3.845565000681305*^9, 
+  3.8455650031684875`*^9}},ExpressionUUID->"3839e8aa-d9f8-4c81-8859-\
+071f8b64ad12"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{"12", " ", 
+    RowBox[{
+     RowBox[{"y", "''''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"31", 
+    RowBox[{
+     RowBox[{"y", "'''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"75", 
+    RowBox[{
+     RowBox[{"y", "''"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"37", 
+    RowBox[{
+     RowBox[{"y", "'"}], "[", "t", "]"}]}], " ", "+", " ", 
+   RowBox[{"5", " ", 
+    RowBox[{"y", "[", "t", "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.8455650082847958`*^9, 3.8455650117262506`*^9}, 
+   3.8461672818604126`*^9, 3.8465496475332375`*^9, 3.846550233996936*^9},
+ CellLabel->
+  "In[229]:=",ExpressionUUID->"d5eb3cbe-7976-4c42-afb5-51b5c699ad01"],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", 
+   RowBox[{
+    RowBox[{"12", " ", 
+     RowBox[{
+      RowBox[{"y", "''''"}], "[", "t", "]"}]}], " ", "+", " ", 
+    RowBox[{"31", 
+     RowBox[{
+      RowBox[{"y", "'''"}], "[", "t", "]"}]}], " ", "+", " ", 
+    RowBox[{"75", 
+     RowBox[{
+      RowBox[{"y", "''"}], "[", "t", "]"}]}], " ", "+", " ", 
+    RowBox[{"37", 
+     RowBox[{
+      RowBox[{"y", "'"}], "[", "t", "]"}]}], " ", "+", " ", 
+    RowBox[{"5", " ", 
+     RowBox[{"y", "[", "t", "]"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{
+  3.846167111028181*^9, {3.846167288372197*^9, 3.8461672897318316`*^9}, 
+   3.8465496518827085`*^9, 3.8465502356989393`*^9},
+ NumberMarks->False,
+ CellLabel->
+  "In[230]:=",ExpressionUUID->"2b887246-7411-48c5-a8b5-2469cd665056"],
+
+Cell["Yes. DSolve agrees:", "Text"],
+
+Cell[BoxData[
+ RowBox[{"DSolve", "[", RowBox[{RowBox[{"12", " ", RowBox[{RowBox[{"w", "''''"}], "[", "t", "]"}], " ", "+", " ", "31", " ", RowBox[{RowBox[{"w", "'''"}], "[", "t", "]"}], " ", "+", " ", "75", " ", RowBox[{RowBox[{"w", "''"}], "[", "t", "]"}], " ", "+", " ", "37", " ", RowBox[{RowBox[{"w", "'"}], "[", "t", "]"}], " ", "+", " ", "5", " ", RowBox[{"w", "[", "t", "]"}], " ", "==", " ", "0"}], ",", RowBox[{"w", "[", "t", "]"}], ",", "t"}], "]"}]], "Input"],
+
+Cell["How does this solution behave for long times?", "Text"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"c1", "=", "1"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"c2", "=", "1"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"c3", "=", "1"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"c4", "=", "1"}], ";"}]}], "Input",
+ CellChangeTimes->{{3.845565649474737*^9, 3.8455656576645203`*^9}, {
+  3.846167291603222*^9, 3.84616729337978*^9}},
+ CellLabel->
+  "In[231]:=",ExpressionUUID->"cb40aa28-2f54-42de-89c2-086be7ddd429"],
+
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+   RowBox[{
+    RowBox[{"y", "[", "t", "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"t", ",", 
+      RowBox[{"-", "1"}], ",", "10"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.845565616226698*^9, 3.8455656171972165`*^9}, {
+   3.8455656738812213`*^9, 3.845565684136059*^9}, {3.845565744977065*^9, 
+   3.8455657515200777`*^9}, 3.846167116724146*^9, {3.8465496569381886`*^9, 
+   3.846549672528494*^9}, 3.8465502377415886`*^9},
+ CellLabel->
+  "In[235]:=",ExpressionUUID->"a79aceff-448a-45b8-9d4c-04d27449e8d3"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Example 3", "Subsubsection",
+ CellChangeTimes->{{3.845565788985278*^9, 
+  3.845565790409753*^9}},ExpressionUUID->"47a91b0a-1f38-402a-8d99-\
+0e3caad8b3b4"],
+
+Cell["Solve the following ODE: y^(8) + 8y^(4) + 16 y = 0.", "Text",
+ CellChangeTimes->{{3.84556580000851*^9, 
+  3.8455658315769863`*^9}},ExpressionUUID->"6dcdfb07-466c-460c-a2cf-\
+f6fd4b7509a0"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Clear", "[", 
+   RowBox[{
+   "y", ",", "c1", ",", "c2", ",", "c3", ",", "c4", ",", "c5", ",", "c6", ",",
+     "c7", ",", "c8"}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{3.8455658399833097`*^9, 3.8455658533437395`*^9}, {
+   3.8461669616845684`*^9, 3.8461669652515087`*^9}, 3.846167297619932*^9},
+ CellLabel->
+  "In[236]:=",ExpressionUUID->"8480e4e8-b388-4975-af2f-5f4ff402b4fe"],
+
+Cell["Plug in our guess.", "Text",
+ CellChangeTimes->{{3.845565889648193*^9, 
+  3.8455658932411537`*^9}},ExpressionUUID->"f97a2b5c-3f6f-4068-9914-\
+2f451c6ce132"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"y", "[", "t_", "]"}], ":=", 
+   RowBox[{"Exp", "[", 
+    RowBox[{"r", " ", "t"}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.845565895949978*^9, 3.8455659142007895`*^9}, 
+   3.846167298452284*^9},
+ CellLabel->
+  "In[237]:=",ExpressionUUID->"f59d9169-db8a-4d11-a227-ef439233bb00"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{
+    RowBox[{"y", "''''''''"}], "[", "t", "]"}], "+", 
+   RowBox[{"8", 
+    RowBox[{
+     RowBox[{"y", "''''"}], "[", "t", "]"}]}], "+", 
+   RowBox[{"16", 
+    RowBox[{"y", "[", "t", "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.8455659213068304`*^9, 3.845565947307654*^9}, 
+   3.8461672993958454`*^9, 3.8465496954532304`*^9, 3.846550240639985*^9},
+ CellLabel->
+  "In[238]:=",ExpressionUUID->"0f81a49b-7a1d-4f4d-8a9f-4a12e2c6a654"],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", RowBox[{RowBox[{RowBox[{"y", "''''''''"}], "[", "t", "]"}], " ", "+", " ", "8", " ", RowBox[{RowBox[{"y", "''''"}], "[", "t", "]"}], " ", "+", " ", "16", " ", RowBox[{"y", "[", "t", "]"}]}], "]"}]], "Input"],
+
+Cell["Solve the characteristic equation.", "Text",
+ CellChangeTimes->{{3.845565962156849*^9, 
+  3.845565966255072*^9}},ExpressionUUID->"03f7f651-669b-418b-845e-\
+de8fbd56ea20"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"4", "+", 
+        RowBox[{"r", "^", "4"}]}], ")"}], "^", "2"}], "==", "0"}], ",", "r"}],
+    "]"}]], "Input",
+ CellChangeTimes->{{3.8455659679457827`*^9, 3.8455659987845974`*^9}, {
+   3.845566125301787*^9, 3.845566127633004*^9}, 3.845566191939451*^9, 
+   3.8461673022439556`*^9, 3.846549700758899*^9, 3.8465502434285583`*^9},
+ CellLabel->
+  "In[240]:=",ExpressionUUID->"b03b9810-9cbb-4d60-95d6-ab38f1339242"],
+
+Cell["\<\
+As an exercise, show that the roots given above are equal to the roots given \
+below.\
+\>", "Text",
+ CellChangeTimes->{{3.845566217981304*^9, 
+  3.84556625318439*^9}},ExpressionUUID->"66c7d737-a995-4739-9103-\
+750db776505a"],
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+   RowBox[{"Solve", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"4", "+", 
+         RowBox[{"r", "^", "4"}]}], ")"}], "^", "2"}], "==", "0"}], ",", 
+     "r"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.845566180835701*^9, 3.845566198518972*^9}, 
+   3.8461673037479253`*^9, 3.8465497063851337`*^9, 3.8465502443946447`*^9},
+ CellLabel->
+  "In[241]:=",ExpressionUUID->"c06ef565-3a45-4bc1-a919-6a5f3264e429"],
+
+Cell["What do we have here? It looks like we have 4 distinct complex roots, each repeated twice, for a total of 8 roots. Moreover, the roots come in complex conjugate pairs: -1 - I with -1 + I, and 1 + I with 1 - I. So, what will our solution look like? First, remember the rule for repeated roots: a root r of multiplicity m contributes the m solutions Exp[r t], t Exp[r t], ..., t^(m-1) Exp[r t]. Here every root has multiplicity 2, so each root contributes one solution with no factor of t and one solution with a single factor of t. Moreover, for conjugate roots, it is convenient to represent them in terms of sin/cos. To see what's going on here, consider that", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"r", "-", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "-", "\[ImaginaryI]"}], ")"}]}], ")"}], "^", 
+     "2"}], ")"}], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"r", "-", 
+       RowBox[{"(", 
+        RowBox[{"1", "+", "\[ImaginaryI]"}], ")"}]}], ")"}], "^", "2"}], 
+    ")"}], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"r", "-", 
+       RowBox[{"(", 
+        RowBox[{"1", "-", "\[ImaginaryI]"}], ")"}]}], ")"}], "^", "2"}], 
+    ")"}], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"r", "-", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "+", "\[ImaginaryI]"}], ")"}]}], ")"}], "^", 
+     "2"}], ")"}]}]], "Input",
+ CellChangeTimes->{{3.8455665751892967`*^9, 3.845566670635056*^9}, {
+   3.845566714851465*^9, 3.8455667609621806`*^9}, 3.846167305203848*^9, 
+   3.846549768948348*^9, 3.8465502460694904`*^9},
+ CellLabel->
+  "In[242]:=",ExpressionUUID->"7b5880c6-2121-4b3f-9710-02606a48f9a9"],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", RowBox[{RowBox[{"(", RowBox[{"r", " ", "-", " ", RowBox[{"(", RowBox[{"-", "1", " ", "-", " ", "I"}], ")"}]}], ")"}], "^", "2", " ", RowBox[{"(", RowBox[{"r", " ", "-", " ", RowBox[{"(", RowBox[{"1", " ", "+", " ", "I"}], ")"}]}], ")"}], "^", "2", " ", RowBox[{"(", RowBox[{"r", " ", "-", " ", RowBox[{"(", RowBox[{"1", " ", "-", " ", "I"}], ")"}]}], ")"}], "^", "2", " ", RowBox[{"(", RowBox[{"r", " ", "-", " ", RowBox[{"(", RowBox[{"-", "1", " ", "+", " ", "I"}], ")"}]}], ")"}], "^", "2"}], "]"}]], "Input"],
+
+Cell["\<\
+This is exactly our characteristic polynomial. Now our general solution looks \
+like:  
+y =  c1 Exp[-t] Cos[t] + c2 Exp[-t] Sin[t] + c3 Exp[t]Cos[t] + c4 Exp[t] \
+Sin[t] + c5 t Exp[-t] Cos[t]  + c6 t Exp[-t] Sin[t] + c7 t Exp[t]Cos[t] + 
+c8 t Exp[t] Sin[t]
+Does it work?\
+\>", "Text",
+ CellChangeTimes->{{3.8461661316844425`*^9, 3.846166145492471*^9}, {
+  3.846166277396325*^9, 3.846166282916587*^9}, {3.846166314500305*^9, 
+  3.8461663168203006`*^9}, {3.8461663669642916`*^9, 3.8461663760362415`*^9}, {
+  3.846166419236417*^9, 3.84616642054843*^9}, {3.846166454596426*^9, 
+  3.846166455364447*^9}, {3.846166529332448*^9, 3.8461665970603085`*^9}, {
+  3.846166633095771*^9, 3.846166668483861*^9}, {3.8461667176199565`*^9, 
+  3.8461667249154387`*^9}, {3.8465498010696363`*^9, 
+  3.8465498072676272`*^9}},ExpressionUUID->"07896429-318d-4b86-8a50-\
+ef7b365c6568"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"y", "[", "t_", "]"}], ":=", " ", 
+   RowBox[{
+    RowBox[{"c1", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "t"}], "]"}], " ", 
+     RowBox[{"Cos", "[", "t", "]"}]}], "+", 
+    RowBox[{"c2", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "t"}], "]"}], " ", 
+     RowBox[{"Sin", "[", "t", "]"}]}], "+", 
+    RowBox[{"c3", " ", 
+     RowBox[{"Exp", "[", "t", "]"}], 
+     RowBox[{"Cos", "[", "t", "]"}]}], "+", 
+    RowBox[{"c4", " ", 
+     RowBox[{"Exp", "[", "t", "]"}], " ", 
+     RowBox[{"Sin", "[", "t", "]"}]}], "+", 
+    RowBox[{"c5", " ", "t", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "t"}], "]"}], " ", 
+     RowBox[{"Cos", "[", "t", "]"}]}], "+", 
+    RowBox[{"c6", " ", "t", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "t"}], "]"}], " ", 
+     RowBox[{"Sin", "[", "t", "]"}]}], "+", 
+    RowBox[{"c7", " ", "t", " ", 
+     RowBox[{"Exp", "[", "t", "]"}], 
+     RowBox[{"Cos", "[", "t", "]"}]}], "+", 
+    RowBox[{"c8", " ", "t", " ", 
+     RowBox[{"Exp", "[", "t", "]"}], " ", 
+     RowBox[{"Sin", "[", "t", "]"}]}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.846166762917873*^9, 3.846166780456047*^9}, 
+   3.8461673098288965`*^9},
+ CellLabel->
+  "In[244]:=",ExpressionUUID->"683d07b7-776b-432e-80f1-4dcf29042243"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{
+    RowBox[{"y", "''''''''"}], "[", "t", "]"}], "+", 
+   RowBox[{"8", 
+    RowBox[{
+     RowBox[{"y", "''''"}], "[", "t", "]"}]}], "+", 
+   RowBox[{"16", 
+    RowBox[{"y", "[", "t", "]"}]}]}]], "Input",
+ CellChangeTimes->{3.8461673106919184`*^9, 3.8465498174793034`*^9, 
+  3.846550249653653*^9},
+ CellLabel->
+  "In[245]:=",ExpressionUUID->"2ad9e950-a67a-4b80-9ba2-bcf1e201438a"],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"y", "''''''''"}], "[", "t", "]"}], "+", 
+    RowBox[{"8", 
+     RowBox[{
+      RowBox[{"y", "''''"}], "[", "t", "]"}]}], "+", 
+    RowBox[{"16", 
+     RowBox[{"y", "[", "t", "]"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{3.8461671515560923`*^9, 3.846167313475934*^9, 
+  3.8465498215233955`*^9, 3.846550251661983*^9},
+ NumberMarks->False,
+ CellLabel->
+  "In[246]:=",ExpressionUUID->"44c39fb6-cccf-43b6-89ba-8c146eac2955"],
+
+Cell["Yes. DSolve agrees, although it may group the terms differently:", "Text"],
+
+Cell[BoxData[
+ RowBox[{"DSolve", "[", RowBox[{RowBox[{RowBox[{RowBox[{"w", "''''''''"}], "[", "t", "]"}], " ", "+", " ", "8", " ", RowBox[{RowBox[{"w", "''''"}], "[", "t", "]"}], " ", "+", " ", "16", " ", RowBox[{"w", "[", "t", "]"}], " ", "==", " ", "0"}], ",", RowBox[{"w", "[", "t", "]"}], ",", "t"}], "]"}]], "Input"],
+
+Cell["Long time behavior?", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"c1", "=", 
+   RowBox[{"c2", "=", 
+    RowBox[{"c3", "=", 
+     RowBox[{"c4", "=", 
+      RowBox[{"c5", "=", 
+       RowBox[{"c6", "=", 
+        RowBox[{"c7", "=", 
+         RowBox[{"c8", "=", "1"}]}]}]}]}]}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.8461668495417786`*^9, 3.846166862244696*^9}, 
+   3.8461673148359146`*^9},
+ CellLabel->
+  "In[247]:=",ExpressionUUID->"56dc8520-254b-410d-9af3-16dd170ea63f"],
+
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+   RowBox[{
+    RowBox[{"y", "[", "t", "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"t", ",", 
+      RowBox[{"-", "1"}], ",", "20"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.846166872870714*^9, 3.846166884532704*^9}, {
+   3.8461671636040916`*^9, 3.8461672127239985`*^9}, {3.8465498284823494`*^9, 
+   3.846549866944151*^9}, 3.846550254417549*^9},
+ CellLabel->
+  "In[248]:=",ExpressionUUID->"b9856f1c-aeab-491f-a7a4-a6a1d9fd9e61"]
+}, Open  ]]
+},
+WindowSize->{923.0999999999999, 554.1},
+WindowMargins->{{101.1, Automatic}, {Automatic, 7.8}},
+PrintingCopies->1,
+PrintingPageRange->{32000, 32000},
+PrintingOptions->{"Magnification"->1.,
+"PaperOrientation"->"Portrait",
+"PaperSize"->{612, 792}},
+FrontEndVersion->"12.2 for Microsoft Windows (64-bit) (December 12, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"89b66573-b09a-421c-ad54-bcece62dffae"
+]
+(* End of Notebook Content *)

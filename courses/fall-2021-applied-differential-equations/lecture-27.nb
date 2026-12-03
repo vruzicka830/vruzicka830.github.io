@@ -1,0 +1,452 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.3' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+Section 4.3 & 4.4 - Method of Undetermined Coefficients & Variation of \
+Parameters\
+\>", "Section",
+ CellChangeTimes->{{3.8461673571290846`*^9, 
+  3.8461673876355925`*^9}},ExpressionUUID->"e34577f2-1ecb-4d0e-9944-\
+b0d4309b558e"],
+
+Cell["\<\
+Recall how undetermined coefficients worked for the second order case: For a \
+nonhomogeneous term in the form of an exponential, trigonometric function, \
+polynomial or sum or product of these three functions we guessed solutions in \
+the form: 
+g(t) = A Exp[a t]
+g(t) = A Sin[a t] + B Cos[a t]
+g(t) = A_n t^n + A_{n-1} t^{n-1} + ... + A_1 t + A_0
+or sums or products of these, respectively. 
+In the nth order case, we use the same guesses. The main difference is that \
+since our characteristic polynomial will be of degree n, it is possible to \
+have multiplicity greater than 2 roots. Hence, for repeated roots, you may \
+have to multiply your particular solution by powers of t that are greater \
+than 2 in order to achieve a particular solution that is different from the \
+homogeneous solution. \
+\>", "Text",
+ CellChangeTimes->{{3.846167395202099*^9, 3.846167804128549*^9}, {
+  3.846167847158579*^9, 3.846167868014472*^9}, {3.846167918902583*^9, 
+  3.846167977638507*^9}, {3.846540115367673*^9, 
+  3.8465401220800076`*^9}},ExpressionUUID->"a294cd6d-831c-4fe2-8647-\
+54ba9ebd1721"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Clear", "[", 
+   RowBox[{
+   "y", ",", "c1", ",", "c2", ",", "c3", ",", "c4", ",", "c5", ",", "c6", ",",
+     "c7", ",", "c8"}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{3.8465505222033105`*^9},
+ CellLabel->"In[46]:=",ExpressionUUID->"c8339e38-1972-43ad-b81f-2c022f7ae0a2"],
+
+Cell[CellGroupData[{
+
+Cell["Example 1", "Subsubsection",
+ CellChangeTimes->{{3.846168051937136*^9, 
+  3.8461680543620586`*^9}},ExpressionUUID->"0cc4dddb-b51f-46ab-9871-\
+4a45cddc2eeb"],
+
+Cell["\<\
+Solve the following ODE:  y\[CloseCurlyQuote]\[CloseCurlyQuote]\
+\[CloseCurlyQuote] -  y\[CloseCurlyQuote]\[CloseCurlyQuote] -  y\
+\[CloseCurlyQuote] + y = 2 Exp[-t] + 3.\
+\>", "Text",
+ CellChangeTimes->{{3.84616807951344*^9, 
+  3.8461681299861784`*^9}},ExpressionUUID->"b92c7c6d-640d-4cc5-b2be-\
+53b93b1da8a0"],
+
+Cell["First we need the homogeneous solution.", "Text",
+ CellChangeTimes->{{3.8461681411543036`*^9, 
+  3.8461681666673436`*^9}},ExpressionUUID->"1cfc8a74-43ff-46f6-af1f-\
+838c72659976"],
+
+Cell["Characteristic equation: r^3 - r^2 - r + 1 = 0.", "Text",
+ CellChangeTimes->{{3.8461681778685102`*^9, 3.8461682024996033`*^9}, {
+  3.846168271439133*^9, 
+  3.8461682752790527`*^9}},ExpressionUUID->"22d7ea2e-ec84-4412-92b5-\
+e854e030b52e"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"r", "^", "3"}], "-", 
+      RowBox[{"r", "^", "2"}], "-", "r", "+", "1"}], "==", "0"}], ",", "r"}], 
+   "]"}]], "Input",
+ CellChangeTimes->{{3.846168277520137*^9, 3.8461682891758485`*^9}, 
+   3.846540602017424*^9, 3.846550448655461*^9, 3.8472377826652527`*^9},
+ CellLabel->"In[47]:=",ExpressionUUID->"0acdb172-8948-4ec4-9149-22126e5fb85d"],
+
+Cell["The homogeneous solution is", "Text",
+ CellChangeTimes->{{3.8461683076607*^9, 3.846168314305616*^9}, {
+  3.84616841540486*^9, 
+  3.846168420656686*^9}},ExpressionUUID->"da227e40-90b0-4e2a-8497-\
+2d89149d075b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"y", "[", "t_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"c1", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "t"}], "]"}]}], " ", "+", " ", 
+    RowBox[{"c2", " ", 
+     RowBox[{"Exp", "[", "t", "]"}]}], " ", "+", " ", 
+    RowBox[{"c3", " ", "t", " ", 
+     RowBox[{"Exp", "[", "t", "]"}]}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.8461683259572945`*^9, 3.8461683297874146`*^9}, {
+   3.846168367137581*^9, 3.846168393766667*^9}, 3.8465406058216295`*^9, 
+   3.846550454544692*^9, {3.8465505545819263`*^9, 3.846550555514962*^9}},
+ CellLabel->"In[48]:=",ExpressionUUID->"a263fbf7-052d-43a8-bd4a-6d125c7004d5"],
+
+Cell["Check to see if it works.", "Text",
+ CellChangeTimes->{{3.8461684066995974`*^9, 
+  3.846168412056437*^9}},ExpressionUUID->"2e0c7796-67a3-4f9b-b254-\
+8dc1af7effd8"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{
+    RowBox[{"y", "'''"}], "[", "t", "]"}], " ", "-", "  ", 
+   RowBox[{
+    RowBox[{"y", "''"}], "[", "t", "]"}], " ", "-", "  ", 
+   RowBox[{
+    RowBox[{"y", "'"}], "[", "t", "]"}], " ", "+", " ", 
+   RowBox[{"y", " ", "[", "t", "]"}]}]], "Input",
+ CellChangeTimes->{{3.8461684339006243`*^9, 3.8461684707176805`*^9}, 
+   3.8465406070925865`*^9, 3.846550458686341*^9, 3.8472377852889605`*^9},
+ CellLabel->"In[49]:=",ExpressionUUID->"559839cf-d05a-4c95-b7d7-ec0c71954e63"],
+
+Cell["It does. Now, what form should we guess for our particular solution? The homogeneous solution involves Exp[-t], Exp[t] and t Exp[t]. Hence for the exponential portion of g(t), we cannot simply guess A Exp[-t], since that already solves the homogeneous equation; we need to guess A t Exp[-t]. Then, for the polynomial portion of g(t), we simply guess the constant polynomial B, since r = 0 is not a root of the characteristic equation. So, our guess looks like Y = A t Exp[-t] + B. Let's plug it in and see what happens.", "Text"],
+
+Cell["\<\
+(Note: In Mathematica, built-in functions start with capital letters. So, \
+when defining constants (or variables or your own functions) such as A and B, \
+it is good practice to use lower case letters a and b so as not to confuse \
+them with certain functions.)\
+\>", "Text",
+ CellChangeTimes->{{3.8465507058786807`*^9, 3.846550758799099*^9}, {
+  3.8465507901427574`*^9, 3.846550795014041*^9}, {3.846550923850067*^9, 
+  3.8465509404484863`*^9}, {3.8465510328088017`*^9, 
+  3.846551037969082*^9}},ExpressionUUID->"9e9a9cc7-ebbc-47b0-990f-\
+eeb3af7a2f23"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"yp", "[", "t_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"a", " ", "t", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "t"}], "]"}]}], " ", "+", " ", "b"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.8461687200446815`*^9, 3.8461687858251247`*^9}, 
+   3.846540612819054*^9},
+ CellLabel->"In[50]:=",ExpressionUUID->"2a44214b-e6c8-4145-8eb7-6c34af4c6b7c"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{
+    RowBox[{"yp", "'''"}], "[", "t", "]"}], " ", "-", "  ", 
+   RowBox[{
+    RowBox[{"yp", "''"}], "[", "t", "]"}], " ", "-", "  ", 
+   RowBox[{
+    RowBox[{"yp", "'"}], "[", "t", "]"}], " ", "+", " ", 
+   RowBox[{"yp", " ", "[", "t", "]"}]}]], "Input",
+ CellChangeTimes->{{3.846168808238043*^9, 3.8461688168319483`*^9}, 
+   3.8465406147482705`*^9, 3.846550551512293*^9, 3.847237787155613*^9},
+ CellLabel->"In[51]:=",ExpressionUUID->"239e8fc6-cd01-48d1-89a6-e972f02c9087"],
+
+Cell["\<\
+This function needs to be equal to 2 Exp[-t] + 3. Choosing b = 3, 4 a = 2, we \
+see our particular solution is Y = (1/2) t Exp[-t] + 3. Hence our general \
+solution is 
+y = c1 Exp[-t] + c2 Exp[t] + c3 t Exp[t] + (1/2) t Exp[-t] + 3.\
+\>", "Text",
+ CellChangeTimes->{{3.8461688333013353`*^9, 
+  3.8461689537162437`*^9}},ExpressionUUID->"d8f7feae-d07f-450b-988a-\
+097226cc1ced"],
+
+Cell["DSolve yields:", "Text"],
+
+Cell[BoxData[
+ RowBox[{"DSolve", "[", RowBox[{RowBox[{RowBox[{RowBox[{"w", "'''"}], "[", "t", "]"}], " ", "-", " ", RowBox[{RowBox[{"w", "''"}], "[", "t", "]"}], " ", "-", " ", RowBox[{RowBox[{"w", "'"}], "[", "t", "]"}], " ", "+", " ", RowBox[{"w", "[", "t", "]"}], " ", "==", " ", "2", " ", RowBox[{"Exp", "[", RowBox[{"-", "t"}], "]"}], " ", "+", " ", "3"}], ",", RowBox[{"w", "[", "t", "]"}], ",", "t"}], "]"}]], "Input"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Example 2", "Subsubsection",
+ CellChangeTimes->{{3.8461689964907465`*^9, 
+  3.8461689981733637`*^9}},ExpressionUUID->"70411bfe-526a-4ae3-9c28-\
+4c2176c8ce52"],
+
+Cell["\<\
+Solve the ODE:  y^(4) - y\[CloseCurlyQuote]\[CloseCurlyQuote]\
+\[CloseCurlyQuote] - y\[CloseCurlyQuote]\[CloseCurlyQuote] + y\
+\[CloseCurlyQuote] = t^2 + 4 + t Sin[t]. 
+Characteristic polynomial: r^4 - r^3 - r^2 + r = 0\
+\>", "Text",
+ CellChangeTimes->{{3.846169041371871*^9, 3.846169123210497*^9}, 
+   3.8461697575217752`*^9},ExpressionUUID->"6f2a4049-aab6-4092-afb7-\
+6bdb33e722c3"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"r", "^", "4"}], "-", 
+      RowBox[{"r", "^", "3"}], "-", 
+      RowBox[{"r", "^", "2"}], "+", "r"}], "==", "0"}], ",", "r"}], "]"}]], "Input",
+ CellChangeTimes->{{3.846169124934348*^9, 3.8461691350555363`*^9}, 
+   3.8461697660328712`*^9, 3.846540633503462*^9, 3.846550863563147*^9, 
+   3.8472377895317736`*^9},
+ CellLabel->"In[52]:=",ExpressionUUID->"3e22c02d-a884-46fd-8ede-71bbd4ca5165"],
+
+Cell["\<\
+Homogeneous solution: y = c1 + c2 Exp[- t] + c3 Exp[t] + c4 t Exp[t] \
+\>", "Text",
+ CellChangeTimes->{{3.846169283723892*^9, 3.8461694104804626`*^9}, {
+  3.8461697795725737`*^9, 
+  3.8461698070075254`*^9}},ExpressionUUID->"87399d35-ad34-4ead-a26d-\
+6cfe5ced421d"],
+
+Cell["Check it:", "Text",
+ CellChangeTimes->{{3.846169424523425*^9, 
+  3.8461694272237587`*^9}},ExpressionUUID->"e81a2d7a-b7f8-4b3a-8ce8-\
+58000e0e1c15"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Clear", "[", 
+   RowBox[{
+   "y", ",", "yp", ",", "c1", ",", "c2", ",", "c3", ",", "c4", ",", "c5", ",",
+     "c6", ",", "c7", ",", "c8"}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{3.8461701329890785`*^9, 3.8461701338181353`*^9}},
+ CellLabel->"In[53]:=",ExpressionUUID->"16759d16-216c-44cc-b9cf-c543419e3ba1"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"y", "[", "t_", "]"}], ":=", 
+   RowBox[{"c1", "+", 
+    RowBox[{"c2", " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "t"}], "]"}]}], "+", 
+    RowBox[{"c3", " ", 
+     RowBox[{"Exp", "[", "t", "]"}]}], "+", 
+    RowBox[{"c4", " ", "t", " ", 
+     RowBox[{"Exp", "[", "t", "]"}]}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.846169440795784*^9, 3.846169450003986*^9}, {
+   3.8461696138995867`*^9, 3.8461696631117196`*^9}, 3.846169819621626*^9, 
+   3.8465406449821978`*^9},
+ CellLabel->"In[54]:=",ExpressionUUID->"508a7e6c-2dd3-41ad-bbac-0df4cba84919"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{
+    RowBox[{"y", "''''"}], "[", "t", "]"}], "-", 
+   RowBox[{
+    RowBox[{"y", "'''"}], "[", "t", "]"}], "-", 
+   RowBox[{
+    RowBox[{"y", "''"}], "[", "t", "]"}], "+", 
+   RowBox[{
+    RowBox[{"y", "'"}], "[", "t", "]"}]}]], "Input",
+ CellChangeTimes->{{3.846169724983719*^9, 3.8461697265164604`*^9}, {
+   3.846169829744238*^9, 3.8461698428588524`*^9}, 3.846540646443877*^9, 
+   3.8465508798012705`*^9, 3.847237791983051*^9},
+ CellLabel->"In[55]:=",ExpressionUUID->"c4cd4ade-4bb6-43ac-b248-5c83fc195200"],
+
+Cell["Our nonhomogeneous term is the sum of a polynomial, t^2 + 4, and the product of a polynomial and a trig function, t Sin[t]. We handle each piece separately.", "Text"],
+
+Cell["For the polynomial piece, the usual guess would be a general polynomial of degree 2, A1 t^2 + A2 t + A3. However, r = 0 is a root of the characteristic equation with multiplicity 1, so constants already solve the homogeneous equation. We therefore multiply this guess by t once, which gives A1 t^3 + A2 t^2 + A3 t.", "Text"],
+
+Cell["For the piece t Sin[t], the usual guess is (A4 t + A5) Cos[t] + (A6 t + A7) Sin[t]. The cosine terms must be included even though only Sin[t] appears on the right-hand side, because differentiating turns sines into cosines, and the cosine and sine terms each need their own coefficients. We would multiply this guess by an extra factor of t only if it overlapped with the homogeneous solution, which would happen if r = I and r = -I were roots of the characteristic equation. They are not (the roots are -1, 0, 1, 1), so no extra factor of t is needed here.", "Text"],
+
+Cell["Hence our guess is Y = A1 t^3 + A2 t^2 + A3 t + (A4 t + A5) Cos[t] + (A6 t + A7) Sin[t].", "Text"],
+
+Cell["\<\
+(Note: As stated earlier, you shouldn\[CloseCurlyQuote]t use capital letters \
+when defining your own functions, which is why I use yp for Y below. But why \
+don\[CloseCurlyQuote]t I use y_p to emphasize the subscript? This is because \
+Mathematica doesn\[CloseCurlyQuote]t allow for underscores in the names of \
+your objects. This is the same reason why for all the coefficients I\
+\[CloseCurlyQuote]ve been using ci vs c_i.)\
+\>", "Text",
+ CellChangeTimes->{{3.846550991239319*^9, 
+  3.846551212718626*^9}},ExpressionUUID->"fe95fdd4-9f3a-4d26-bfee-\
+f8e9121b987d"],
+
+Cell[BoxData[
+ RowBox[{RowBox[{"yp", "[", "t_", "]"}], " ", ":=", " ", "a1", " ", "t", "^", "3", " ", "+", " ", "a2", " ", "t", "^", "2", " ", "+", " ", "a3", " ", "t", " ", "+", " ", RowBox[{"(", RowBox[{"a4", " ", "t", " ", "+", " ", "a5"}], ")"}], " ", RowBox[{"Cos", "[", "t", "]"}], " ", "+", " ", RowBox[{"(", RowBox[{"a6", " ", "t", " ", "+", " ", "a7"}], ")"}], " ", RowBox[{"Sin", "[", "t", "]"}], ";"}]], "Input"],
+
+Cell["Plug it in.", "Text",
+ CellChangeTimes->{{3.8461701976927824`*^9, 
+  3.8461702009956336`*^9}},ExpressionUUID->"92d8a016-75af-46e0-87ab-\
+363d62aa70d2"],
+
+Cell[BoxData[
+ RowBox[{
+   RowBox[{
+    RowBox[{"yp", "''''"}], "[", "t", "]"}], "-", 
+   RowBox[{
+    RowBox[{"yp", "'''"}], "[", "t", "]"}], "-", 
+   RowBox[{
+    RowBox[{"yp", "''"}], "[", "t", "]"}], "+", 
+   RowBox[{
+    RowBox[{"yp", "'"}], "[", "t", "]"}]}]], "Input",
+ CellChangeTimes->{{3.8465407179719076`*^9, 3.8465407238417244`*^9}, 
+   3.847237794843527*^9},
+ CellLabel->"In[57]:=",ExpressionUUID->"3978cec7-157d-4d1c-afe2-5e9cd704352c"],
+
+Cell["Expanding the result and grouping it by the functions Cos[t], Sin[t] and powers of t makes it easier to read off the coefficients:", "Text"],
+
+Cell[BoxData[
+ RowBox[{"Collect", "[", RowBox[{RowBox[{"Expand", "[", RowBox[{RowBox[{RowBox[{"yp", "''''"}], "[", "t", "]"}], " ", "-", " ", RowBox[{RowBox[{"yp", "'''"}], "[", "t", "]"}], " ", "-", " ", RowBox[{RowBox[{"yp", "''"}], "[", "t", "]"}], " ", "+", " ", RowBox[{RowBox[{"yp", "'"}], "[", "t", "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{RowBox[{"Cos", "[", "t", "]"}], ",", RowBox[{"Sin", "[", "t", "]"}], ",", "t"}], "}"}]}], "]"}]], "Input"],
+
+Cell["This function needs to be equal to t^2 + 4 + t Sin[t]. Matching the coefficient of each function on the two sides gives the following system of equations:\nt^2:  3 a1 == 1\nt:  -6 a1 + 2 a2 == 0\n1:  -6 a1 - 2 a2 + a3 == 4\nt Cos[t]:  2 a4 + 2 a6 == 0\nCos[t]:  4 a4 + 2 a5 - 6 a6 + 2 a7 == 0\nt Sin[t]:  -2 a4 + 2 a6 == 1\nSin[t]:  6 a4 - 2 a5 + 4 a6 + 2 a7 == 0\nThe first three equations only involve a1, a2, a3; meanwhile the other equations only involve a4, a5, a6, a7. Notice that we need all four trigonometric coefficients. With fewer unknowns, such as in the guess (a4 t^2 + a5 t)(Cos[t] + Sin[t]), the equations would contradict one another and there would be no solution.", "Text"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", RowBox[{RowBox[{"{", RowBox[{RowBox[{"3", " ", "a1", " ", "==", " ", "1"}], ",", RowBox[{"-", "6", " ", "a1", " ", "+", " ", "2", " ", "a2", " ", "==", " ", "0"}], ",", RowBox[{"-", "6", " ", "a1", " ", "-", " ", "2", " ", "a2", " ", "+", " ", "a3", " ", "==", " ", "4"}]}], "}"}], ",", RowBox[{"{", RowBox[{"a1", ",", "a2", ",", "a3"}], "}"}]}], "]"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", RowBox[{RowBox[{"{", RowBox[{RowBox[{"2", " ", "a4", " ", "+", " ", "2", " ", "a6", " ", "==", " ", "0"}], ",", RowBox[{"4", " ", "a4", " ", "+", " ", "2", " ", "a5", " ", "-", " ", "6", " ", "a6", " ", "+", " ", "2", " ", "a7", " ", "==", " ", "0"}], ",", RowBox[{"-", "2", " ", "a4", " ", "+", " ", "2", " ", "a6", " ", "==", " ", "1"}], ",", RowBox[{"6", " ", "a4", " ", "-", " ", "2", " ", "a5", " ", "+", " ", "4", " ", "a6", " ", "+", " ", "2", " ", "a7", " ", "==", " ", "0"}]}], "}"}], ",", RowBox[{"{", RowBox[{"a4", ",", "a5", ",", "a6", ",", "a7"}], "}"}]}], "]"}]], "Input"],
+
+Cell["Our final solution is thus y(t) = c1 + c2 Exp[-t] + c3 Exp[t] + c4 t Exp[t] + (1/3) t^3 + t^2 + 8 t + (1/2 - t/4) Cos[t] + (3/4 + t/4) Sin[t].", "Text"],
+
+Cell["DSolve agrees:", "Text"],
+
+Cell[BoxData[
+ RowBox[{"DSolve", "[", RowBox[{RowBox[{RowBox[{RowBox[{"w", "''''"}], "[", "t", "]"}], " ", "-", " ", RowBox[{RowBox[{"w", "'''"}], "[", "t", "]"}], " ", "-", " ", RowBox[{RowBox[{"w", "''"}], "[", "t", "]"}], " ", "+", " ", RowBox[{RowBox[{"w", "'"}], "[", "t", "]"}], " ", "==", " ", "t", "^", "2", " ", "+", " ", "4", " ", "+", " ", "t", " ", RowBox[{"Sin", "[", "t", "]"}]}], ",", RowBox[{"w", "[", "t", "]"}], ",", "t"}], "]"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Clear", "[", 
+   RowBox[{
+   "y", ",", "c1", ",", "c2", ",", "c3", ",", "c4", ",", "c5", ",", "c6", ",",
+     "c7", ",", "c8"}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{3.846543697839075*^9, 3.846543714253289*^9}},
+ CellLabel->"In[61]:=",ExpressionUUID->"7c056fa5-038d-446d-94b3-a7af8b02584c"],
+
+Cell["\<\
+Now let\[CloseCurlyQuote]s switch gears to the method of variation of \
+parameters for nth order equations. As in the second order case, this method \
+is much more general than undetermined coefficients in that it can be used \
+for nonhomogeneous terms of any form. \
+\>", "Text",
+ CellChangeTimes->{{3.8465424455710535`*^9, 3.846542518683077*^9}, {
+  3.8465513457658253`*^9, 
+  3.846551350074506*^9}},ExpressionUUID->"7e7f19ac-9608-4f37-afb2-\
+7515eda32967"],
+
+Cell["The idea is as follows. Suppose the homogeneous problem L(y) = 0 has the general solution\ny_h(t) = c1 y1(t) + c2 y2(t) + ... + cn yn(t).\nWe guess a particular solution of the nonhomogeneous problem L(y) = g(t) in the form\nY(t) = u1(t) y1(t) + u2(t) y2(t) + ... + un(t) yn(t),\nand solve for the unknown functions u1, u2, ..., un by plugging Y(t) into the ODE and imposing the n-1 additional constraints\nu1' y1 + ... + un' yn = 0\nu1' y1' + ... + un' yn' = 0\nu1' y1'' + ... + un' yn'' = 0\n...\nu1' y1^(n-2) + ... + un' yn^(n-2) = 0\nThis method requires the ODE to be in standard form, meaning that the coefficient of y^(n) is 1. If it is not, divide the whole equation by that coefficient first, which also changes g(t).", "Text"],
+
+Cell["\<\
+Then we find our u_i (t)\[CloseCurlyQuote] = [g(t) W_i(t)]/W(t), where W_i(t) \
+is obtained from calculating W(t) with the ith column replaced by \
+(0,0,...,0,1). Hence our final solution is y(t) = y_h (t) + Y(t).\
+\>", "Text",
+ CellChangeTimes->{{3.846543223232377*^9, 3.846543389192018*^9}, 
+   3.846544969916868*^9, {3.846545488336497*^9, 3.846545499780449*^9}, 
+   3.846548800459052*^9, {3.846551415980094*^9, 3.846551469728953*^9}, {
+   3.846551509744345*^9, 3.846551526884836*^9}, 
+   3.8465516178851814`*^9},ExpressionUUID->"6b5c0197-cb61-4c64-86e0-\
+e27e4885ba46"],
+
+Cell["The first problem that comes along with this method is the same one we met in the second order case: can we compute the integrals needed to solve for the u_i's?\n\nThe other problem appears only for n > 3: computing W and the W_i. By hand, there is no easy way to compute determinants for large n. Perhaps the most straightforward way is to use \"cofactor expansions\", which generalize the way we like to do the n = 3 case. Mathematica, however, can compute these determinants for us: Wronskian[{y1, y2, ..., yn}, t] gives W(t) directly, and Det gives the determinant of any matrix, which we can use for the W_i(t).", "Text"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Example 3", "Subsubsection",
+ CellChangeTimes->{{3.8472321281269026`*^9, 
+  3.847232129728881*^9}},ExpressionUUID->"abb1e7b9-2572-40d3-87f4-\
+cd99f356b581"],
+
+Cell["Solve the following ODE: y\[CloseCurlyQuote]\[CloseCurlyQuote]\
+\[CloseCurlyQuote] + y\[CloseCurlyQuote] = Sec[t].", "Text",
+ CellChangeTimes->{{3.847232134453946*^9, 
+  3.847232202714546*^9}},ExpressionUUID->"f80cb5af-c96f-4074-9eff-\
+cb582fd478e0"],
+
+Cell["\<\
+We need variation of parameters for this problem since 
+Sec[t] = 1/Cos[t] is a quotient. In particular, this is something that is not \
+in one of the forms we are able to use undetermined coefficients for. \
+\>", "Text",
+ CellChangeTimes->{{3.8472322073060083`*^9, 
+  3.847232311863247*^9}},ExpressionUUID->"90e77955-18f2-433f-b8e9-\
+5babb49f1b13"],
+
+Cell["Characteristic polynomial: r^3 + r = 0", "Text",
+ CellChangeTimes->{{3.8472323304851494`*^9, 
+  3.8472323414095325`*^9}},ExpressionUUID->"4a35ce01-6c61-48c6-a371-\
+14fb12145c01"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"r", "^", "3"}], "+", "r"}], "\[Equal]", "0"}], ",", "r"}], 
+   "]"}]], "Input",
+ CellChangeTimes->{{3.8472323434457273`*^9, 3.84723235289931*^9}, 
+   3.8472378070189023`*^9},
+ CellLabel->"In[62]:=",ExpressionUUID->"1eedd51a-fe44-4c04-ad4e-fa29d2aa777e"],
+
+Cell["Homogeneous solution: y_h (t) = c1 + c2 Cos[t] + c3 Sin[t]", "Text",
+ CellChangeTimes->{{3.847232360662923*^9, 3.8472324088673687`*^9}, {
+  3.847232450842206*^9, 
+  3.847232455325101*^9}},ExpressionUUID->"c5719099-02a0-4ee1-a26b-\
+931a17d94769"],
+
+Cell["\<\
+Hence, we will plug in the function 
+Y(t) = u1(t) + u2(t) Cos[t] + u3(t) Sin[t] to our ODE, and then use the two \
+constraints 
+u1\[CloseCurlyQuote]  + u2\[CloseCurlyQuote] Cos[t] + u3\[CloseCurlyQuote] \
+Sin[t] = 0
+-u2\[CloseCurlyQuote] Sin[t] + u3\[CloseCurlyQuote] Cos[t] = 0
+to solve for u1, u2 and u3, hence our particular solution. \
+\>", "Text",
+ CellChangeTimes->{{3.8472325063626456`*^9, 3.8472325242147603`*^9}, {
+  3.847232555618346*^9, 3.847232752306899*^9}, {3.8472327933945637`*^9, 
+  3.847232808040572*^9}, {3.8472334740510054`*^9, 
+  3.847233479242755*^9}},ExpressionUUID->"f6d0d86a-21e1-4815-866e-\
+bac3252f790c"],
+
+Cell["Mathematica can compute the Wronskian for us. (We apply Simplify in case Mathematica leaves the answer in a form such as Cos[t]^2 + Sin[t]^2.)", "Text"],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", RowBox[{"Wronskian", "[", RowBox[{RowBox[{"{", RowBox[{"1", ",", RowBox[{"Cos", "[", "t", "]"}], ",", RowBox[{"Sin", "[", "t", "]"}]}], "}"}], ",", "t"}], "]"}], "]"}]], "Input"],
+
+Cell["We now finish the example on the board. Check with DSolve:", "Text"],
+
+Cell[BoxData[
+ RowBox[{"DSolve", "[", RowBox[{RowBox[{RowBox[{RowBox[{"w", "'''"}], "[", "t", "]"}], " ", "+", " ", RowBox[{RowBox[{"w", "'"}], "[", "t", "]"}], " ", "==", " ", RowBox[{"Sec", "[", "t", "]"}]}], ",", RowBox[{"w", "[", "t", "]"}], ",", "t"}], "]"}]], "Input"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{553.8, 516.3},
+WindowMargins->{{293.4, Automatic}, {Automatic, 15.299999999999999`}},
+PrintingCopies->1,
+PrintingPageRange->{32000, 32000},
+PrintingOptions->{"Magnification"->1.,
+"PaperOrientation"->"Portrait",
+"PaperSize"->{612, 792}},
+Magnification:>1.1 Inherited,
+FrontEndVersion->"12.2 for Microsoft Windows (64-bit) (December 12, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"6d1db9da-d26a-4542-a02e-59f7f419bf23"
+]
+(* End of Notebook Content *)
